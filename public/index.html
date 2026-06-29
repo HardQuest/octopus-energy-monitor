@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octopus Energy Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐙</text></svg>" />
+</head>
+<body>
+  <!-- ── Account drawer ─────────────────────────── -->
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <aside id="account-drawer" class="account-drawer">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Account</h2>
+      <button id="drawer-close" class="drawer-close" aria-label="Close">✕</button>
+    </div>
+    <div id="drawer-content" class="drawer-content">
+      <div class="loading">Loading account…</div>
+    </div>
+  </aside>
+
+  <!-- ── Top bar ────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" class="menu-btn" aria-label="Open account">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="brand-icon">🐙</span>
+      <span class="brand-name">Octopus Energy</span>
+    </div>
+    <span id="last-updated" class="topbar-meta"></span>
+  </header>
+
+  <main>
+    <!-- Dashboard: fuel summary cards -->
+    <section id="summary" class="summary-cards">
+      <div class="loading">Loading…</div>
+    </section>
+
+    <!-- Controls panel -->
+    <div class="controls-panel">
+      <div class="controls-row controls-selectors">
+        <div class="tab-group" id="fuel-toggle">
+          <button data-fuel="electricity" class="tab active"><span class="fuel-icon">⚡</span>Electricity</button>
+          <button data-fuel="gas" class="tab"><span class="fuel-icon">🔥</span>Gas</button>
+        </div>
+        <div class="tab-group secondary" id="view-toggle">
+          <button data-view="chart" class="tab active">Chart</button>
+          <button data-view="tiles" class="tab">Tiles</button>
+        </div>
+        <div class="tab-group secondary" id="source-toggle">
+          <button data-source="smart" class="tab active">Smart meter</button>
+          <button data-source="readings" class="tab">Readings</button>
+        </div>
+        <button id="refresh" class="btn-refresh" title="Refresh">↻</button>
+      </div>
+
+      <div class="controls-row controls-dates">
+        <div class="preset-chips" id="range-presets">
+          <button data-preset="today"      class="chip">Today</button>
+          <button data-preset="yesterday"  class="chip">Yesterday</button>
+          <button data-preset="week"       class="chip active">This week</button>
+          <button data-preset="last-week"  class="chip">Last week</button>
+          <button data-preset="month"      class="chip">This month</button>
+          <button data-preset="last-month" class="chip">Last month</button>
+          <button data-preset="3m"         class="chip">3 months</button>
+          <button data-preset="6m"         class="chip">6 months</button>
+          <button data-preset="year"       class="chip">Year</button>
+        </div>
+        <div class="date-range-inputs">
+          <div class="date-field">
+            <label>From</label>
+            <input type="date" id="from" />
+          </div>
+          <span class="date-arrow">→</span>
+          <div class="date-field">
+            <label>To</label>
+            <input type="date" id="to" />
+          </div>
+          <div class="group-field">
+            <label>Group</label>
+            <select id="group">
+              <option value="">Half-hourly</option>
+              <option value="hour">Hourly</option>
+              <option value="day" selected>Daily</option>
+              <option value="week">Weekly</option>
+              <option value="month">Monthly</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Totals for the selected range -->
+    <div id="range-totals" class="range-totals hidden"></div>
+
+    <!-- Chart view -->
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+      <div id="chart-msg" class="chart-msg"></div>
+    </div>
+
+    <!-- Tile view -->
+    <div id="tile-wrap" class="tile-wrap hidden">
+      <span id="tile-source-badge" class="tile-source-badge hidden" title="No smart-meter data — showing submitted reading periods">ℹ</span>
+      <div id="tiles"></div>
+      <div id="tile-msg" class="tile-msg"></div>
+    </div>
+  </main>
+
+  <footer>
+    <span id="tariff-note"></span>
+  </footer>
+
+  <div id="tile-tooltip" class="tile-tooltip"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

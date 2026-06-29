@@ -1,0 +1,12 @@
+# Secrets — NEVER commit this. Contains your API key.
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Logs / OS junk
+*.log
+npm-debug.log*
+.DS_Store
